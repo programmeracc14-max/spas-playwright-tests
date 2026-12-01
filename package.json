@@ -1,0 +1,16 @@
+{
+  "name": "spas-playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Понятные проверки экрана Мониторинг СПАС",
+  "scripts": {
+    "test": "node scripts/run.cjs",
+    "test:stand": "node scripts/run.cjs --project=stand",
+    "test:scenarios": "node scripts/run.cjs --project=scenarios",
+    "test:smoke": "node scripts/run.cjs --project=stand --grep @smoke",
+    "test:headed": "node scripts/run.cjs --headed",
+    "report": "node scripts/run.cjs report"
+  },
+  "devDependencies": { "playwright": "1.62.1" },
+  "engines": { "node": ">=20" }
+}
