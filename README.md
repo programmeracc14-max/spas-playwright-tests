@@ -23,6 +23,8 @@
 
 ## Поток запуска
 
+Для работы в редакторе открой `spas-playwright-tests.code-workspace` в VS Code. **Ctrl+Shift+B** запускает быстрые проверки, **Tasks: Run Task → «СПАС: все тесты»** — полный прогон, **F5** — отладку открытого файла тестов. [Пошаговая инструкция для VS Code](docs/VSCODE.md).
+
 ```mermaid
 flowchart LR
   A[START-SITE.cmd] --> B[Дождаться compiled successfully]

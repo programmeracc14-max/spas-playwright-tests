@@ -18,6 +18,20 @@ try {
 }
 const env = { ...process.env, NODE_PATH: [path.dirname(playwrightDir), process.env.NODE_PATH].filter(Boolean).join(path.delimiter) };
 const args = process.argv.slice(2);
+const currentFileIndex = args.indexOf('--current-file');
+if (currentFileIndex !== -1) {
+  const selectedFile = args[currentFileIndex + 1];
+  const absolute = selectedFile && path.resolve(root, selectedFile);
+  const relative = absolute && path.relative(path.join(root, 'tests'), absolute);
+  if (!relative || relative.startsWith('..') || path.isAbsolute(relative) || !relative.endsWith('.spec.js') || !fs.existsSync(absolute)) {
+    console.error('Откройте файл теста *.spec.js из папки tests и повторите запуск текущего файла.');
+    process.exit(1);
+  }
+  args.splice(currentFileIndex, 2);
+  // Playwright принимает фильтр пути как регулярное выражение; нормализуем Windows-путь.
+  const fileFilter = path.relative(root, absolute).split(path.sep).join('/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  args.unshift(fileFilter);
+}
 if (args[0] === 'report') {
   const latest = path.join(root, 'artifacts/latest.json');
   if (!fs.existsSync(latest)) {

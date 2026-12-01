@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "СПАС: отладка текущего файла",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "windows": { "runtimeExecutable": "${env:USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe" },
+      "program": "${workspaceFolder}/scripts/run.cjs",
+      "args": ["--current-file", "${file}", "--headed", "--workers=1", "--timeout=0"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "СПАС: отладка всех тестов",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "windows": { "runtimeExecutable": "${env:USERPROFILE}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe" },
+      "program": "${workspaceFolder}/scripts/run.cjs",
+      "args": ["--headed", "--workers=1", "--timeout=0"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "СПАС: текущий файл — обычный Node.js из PATH",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "program": "${workspaceFolder}/scripts/run.cjs",
+      "args": ["--current-file", "${file}", "--headed", "--workers=1", "--timeout=0"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    }
+  ]
+}

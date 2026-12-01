@@ -1,0 +1,76 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "СПАС: быстрые проверки",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\run.cjs", "--project=stand", "--grep=@smoke"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "СПАС: все тесты",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\run.cjs"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "СПАС: текущий файл тестов",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\run.cjs", "--current-file", "${file}"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "СПАС: только исходный стенд",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\run.cjs", "--project=stand"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "СПАС: только управляемые UI-сценарии",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\run.cjs", "--project=scenarios"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "СПАС: запустить сайт",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\start-site.cjs"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "isBackground": true,
+      "problemMatcher": [{
+        "owner": "spas-webpack",
+        "pattern": { "regexp": "^(.+):(\\d+): (.+)$", "file": 1, "line": 2, "message": 3 },
+        "background": { "activeOnStart": true, "beginsPattern": "Project is running at", "endsPattern": "compiled successfully" }
+      }],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "СПАС: открыть подробный отчёт",
+      "type": "shell",
+      "command": "scripts\\launch.cmd",
+      "args": ["scripts\\run.cjs", "report"],
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "${env:ComSpec}", "args": ["/d", "/c"] } },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": false }
+    }
+  ]
+}
